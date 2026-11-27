@@ -481,6 +481,9 @@ function Auth({ register = false }) {
 
 function Account() {
   const { user, logout, orders, wishlist } = useStore();
+  const signOut = async () => {
+    if (await logout()) window.location.replace("/");
+  };
   if (!user) return <Auth />;
 
   return <Layout>
@@ -490,7 +493,7 @@ function Account() {
           <small className="eyebrow">NEXORA / account</small>
           <h1>Hi, {user.fullName}.</h1>
         </div>
-        <button className="text-link" onClick={logout}>Sign out <ArrowUpRight size={16}/></button>
+        <button className="text-link" onClick={signOut}>Sign out <ArrowUpRight size={16}/></button>
       </div>
     </section>
     <section className="account-section">

@@ -69,6 +69,7 @@ export function StoreProvider({ children }) {
   const createOrderMutation = trpc.orders.create.useMutation();
   const addPaymentSlipMutation = trpc.orders.addPaymentSlip.useMutation();
   const utils = trpc.useUtils();
+  const logoutMutation = trpc.auth.logout.useMutation();
   const catalogProducts = catalogQuery.data?.length ? catalogQuery.data.map(normalizeProduct) : fallbackProducts;
   const catalogCategories = categoryQuery.data?.length ? categoryQuery.data.map((category) => category.name) : fallbackCategories;
 
@@ -149,7 +150,25 @@ export function StoreProvider({ children }) {
     setUser(next); persist("nexora-user", next); toast.success("Signed in", { description: `Good to see you, ${next.fullName}.` }); return { ok: true };
   };
   const register = (details) => { const next = { fullName: details.fullName, email: details.email, phone: details.phone }; localStorage.setItem("nexora-registered-user", JSON.stringify(details)); setUser(next); persist("nexora-user", next); toast.success("Account created"); return { ok: true }; };
-  const logout = () => { setUser(null); localStorage.removeItem("nexora-user"); toast("Signed out"); };
+  const logout = async () => {
+    try {
+      await logoutMutation.mutateAsync();
+    } catch (error) {
+      console.error("[Auth] Sign-out failed:", error);
+      toast.error("Unable to sign out. Please try again.");
+      return false;
+    }
+
+    try { sessionStorage.removeItem("manus-cookie"); } catch {}
+    setUser(null);
+    localStorage.removeItem("nexora-user");
+    utils.auth.me.setData(undefined, null);
+    void utils.auth.me.invalidate().catch((error) => {
+      console.error("[Auth] Failed to refresh after sign-out:", error);
+    });
+    toast("Signed out");
+    return true;
+  };
   const createOrder = async (details, paymentSlip) => {
     const result = await createOrderMutation.mutateAsync({
       customerName: details.fullName,

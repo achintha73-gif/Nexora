@@ -10,7 +10,7 @@ const fileToDataUrl = (file) => new Promise((resolve, reject) => { const reader 
 const jsonArray = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
 
 export default function Admin() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const [tab, setTab] = useState("overview");
   useEffect(() => {
     if (!loading && !user) window.location.replace("/login");
@@ -18,20 +18,29 @@ export default function Admin() {
 
   if (loading || !user) return <div className="admin-screen"><div className="admin-loading">Redirecting to sign in…</div></div>;
   if (user.role !== "admin") return <div className="admin-screen"><div className="admin-login"><h1>Admin access required</h1><p>This account is authenticated but does not have the NEXORA administrator role.</p><Link href="/" className="button button-dark">Return to storefront</Link></div></div>;
-  return <AdminWorkspace tab={tab} setTab={setTab} user={user}/>;
+  return <AdminWorkspace tab={tab} setTab={setTab} user={user} logout={logout}/>;
 }
 
-function AdminWorkspace({ tab, setTab, user }) {
+function AdminWorkspace({ tab, setTab, user, logout }) {
   const { data: products = [], refetch: refetchProducts } = trpc.admin.products.list.useQuery();
   const { data: categories = [], refetch: refetchCategories } = trpc.admin.categories.list.useQuery();
   const { data: orders = [], refetch: refetchOrders } = trpc.admin.orders.list.useQuery();
   const { data: customers = [] } = trpc.admin.users.useQuery();
-  // Leave the protected route after clearing the session. Reloading /admin here
-  // sends the unauthenticated user straight back to /login and traps Back there.
-  const logout = trpc.auth.logout.useMutation({ onSuccess: () => window.location.replace("/") });
+  const [logoutPending, setLogoutPending] = useState(false);
+  const signOut = async () => {
+    setLogoutPending(true);
+    try {
+      await logout();
+      window.location.replace("/");
+    } catch (error) {
+      console.error("[Admin] Sign-out failed:", error);
+      toast.error("Unable to sign out. Please try again.");
+      setLogoutPending(false);
+    }
+  };
   const refresh = () => { refetchProducts(); refetchCategories(); refetchOrders(); toast.success("Admin data refreshed"); };
   const tabs = [["overview", LayoutDashboard, "Overview"], ["products", Package, "Products"], ["categories", Tags, "Categories"], ["orders", ShoppingBag, "Orders"], ["customers", Users, "Customers"]];
-  return <div className="admin-screen"><header className="admin-topbar"><div className="admin-brand"><span>N</span><div><strong>NEXORA</strong><small>Control centre</small></div></div><div className="admin-actions"><button className="admin-icon-button" onClick={refresh} title="Refresh data"><RefreshCw size={17}/></button><Link href="/" className="admin-store-link">View storefront <ArrowLeft size={16}/></Link><button className="admin-icon-button" onClick={() => logout.mutate()} disabled={logout.isPending} title="Sign out" aria-label="Sign out"><LogOut size={17}/></button></div></header><div className="admin-layout"><aside className="admin-sidebar"><small>Workspace</small>{tabs.map(([key, Icon, label]) => <button key={key} className={tab === key ? "active" : ""} onClick={() => setTab(key)}><Icon size={17}/>{label}</button>)}<div className="admin-sidebar-foot"><span>{user.name || user.email}</span><small>{user.email}</small></div></aside><main className="admin-main">{tab === "overview" && <Overview products={products} orders={orders} customers={customers}/>} {tab === "products" && <Products products={products} categories={categories} onRefresh={refetchProducts}/>} {tab === "categories" && <Categories categories={categories} onRefresh={refetchCategories}/>} {tab === "orders" && <Orders orders={orders} onRefresh={refetchOrders}/>} {tab === "customers" && <Customers customers={customers}/>}</main></div></div>;
+  return <div className="admin-screen"><header className="admin-topbar"><div className="admin-brand"><span>N</span><div><strong>NEXORA</strong><small>Control centre</small></div></div><div className="admin-actions"><button className="admin-icon-button" onClick={refresh} title="Refresh data"><RefreshCw size={17}/></button><Link href="/" className="admin-store-link">View storefront <ArrowLeft size={16}/></Link><button className="admin-icon-button" onClick={signOut} disabled={logoutPending} title="Sign out" aria-label="Sign out"><LogOut size={17}/></button></div></header><div className="admin-layout"><aside className="admin-sidebar"><small>Workspace</small>{tabs.map(([key, Icon, label]) => <button key={key} className={tab === key ? "active" : ""} onClick={() => setTab(key)}><Icon size={17}/>{label}</button>)}<div className="admin-sidebar-foot"><span>{user.name || user.email}</span><small>{user.email}</small></div></aside><main className="admin-main">{tab === "overview" && <Overview products={products} orders={orders} customers={customers}/>} {tab === "products" && <Products products={products} categories={categories} onRefresh={refetchProducts}/>} {tab === "categories" && <Categories categories={categories} onRefresh={refetchCategories}/>} {tab === "orders" && <Orders orders={orders} onRefresh={refetchOrders}/>} {tab === "customers" && <Customers customers={customers}/>}</main></div></div>;
 }
 
 function Overview({ products, orders, customers }) { const active = products.filter((p) => p.isActive).length; const lowStock = products.filter((p) => p.stock < 8).length; const awaiting = orders.filter((o) => o.paymentMethod !== "cod" && ["pending", "awaiting_review"].includes(o.paymentStatus)).length; return <><div className="admin-heading"><div><small>Operations / overview</small><h1>Good morning, keep the signal moving.</h1></div><span className="admin-live"><i/> Live database</span></div><div className="admin-stat-grid"><Stat label="Active products" value={active} icon={Package}/><Stat label="Low stock" value={lowStock} icon={RefreshCw}/><Stat label="Orders" value={orders.length} icon={ShoppingBag}/><Stat label="Customers" value={customers.length} icon={Users}/></div><section className="admin-panel"><div className="admin-panel-head"><div><small>Attention</small><h2>Operational signals</h2></div></div><div className="admin-signal-grid"><div><strong>{awaiting}</strong><span>bank / card payments awaiting confirmation</span></div><div><strong>{products.length - active}</strong><span>products currently hidden</span></div><div><strong>{orders.filter((o) => o.status === "processing").length}</strong><span>orders in processing</span></div></div></section></>; }
