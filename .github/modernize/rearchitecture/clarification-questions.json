@@ -1,0 +1,559 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-11-26T12:12:19.207Z",
+  "user_input": "i want to rebuild this project and i want to modern UI and modern Teams use krl hdnna ona mt",
+  "title": "NEXORA storefront UI rebuild",
+  "assessment_snapshot": {
+    "intro": "The existing NEXORA storefront is a React-based web app with a running local preview. The repository currently uses:",
+    "bullets": [
+      "React 19, TypeScript, Vite 7 and Tailwind CSS 4",
+      "Express server with a MySQL database",
+      "Existing Radix UI components and storefront routes that can be retained"
+    ]
+  },
+  "proposed_outcome": "Refresh the NEXORA storefront with a modern, polished and responsive visual design and updated themes, while preserving existing customer journeys, API behavior and data unless you choose otherwise. Keep the current React/Express stack by default and verify the redesigned app with the existing checks.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "awaiting_answers",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Frontend framework",
+      "question": "Which frontend framework and version should the redesigned storefront use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "React 19 (keep current)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "React 19 (keep current)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "React 19 (keep current)",
+          "label": "React 19 (keep current)"
+        },
+        {
+          "value": "React, upgraded to a newer version",
+          "label": "React, upgraded to a newer version"
+        },
+        {
+          "value": "Other framework",
+          "label": "Other framework"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "UI component library",
+      "question": "What component approach should the new UI use?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "shadcn/ui with Radix and Tailwind (recommended)",
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "shadcn/ui with Radix and Tailwind (recommended)",
+          "label": "shadcn/ui with Radix and Tailwind"
+        },
+        {
+          "value": "Keep the current Radix and Tailwind components",
+          "label": "Keep the current Radix and Tailwind components"
+        },
+        {
+          "value": "Material UI",
+          "label": "Material UI"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "Current UI reference",
+      "question": "Use the current app preview as the reference, or provide screenshots / another URL if you have them.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": null,
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "http://localhost:3000/",
+      "answer": null,
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Visual direction",
+      "question": "What should guide the new colors, typography and theme tokens?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Create a fresh modern visual system; choose a fitting direction for NEXORA",
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Create a fresh modern visual system; choose a fitting direction for NEXORA",
+          "label": "Create a fresh modern visual system; choose a fitting direction for NEXORA"
+        },
+        {
+          "value": "Retain the current brand colors and refresh the rest",
+          "label": "Retain the current brand colors and refresh the rest"
+        },
+        {
+          "value": "Follow my supplied design guide or tokens",
+          "label": "Follow my supplied design guide or tokens"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility target",
+      "question": "What accessibility standard should the refreshed UI target?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "No specific standard",
+          "label": "No specific standard"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser support",
+      "question": "Which browsers should the redesigned storefront support?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Modern evergreen browsers (Chrome, Firefox, Safari and Edge)",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Modern evergreen browsers (Chrome, Firefox, Safari and Edge)",
+          "label": "Modern evergreen browsers (Chrome, Firefox, Safari and Edge)"
+        },
+        {
+          "value": "Other / legacy browser requirements",
+          "label": "Other / legacy browser requirements"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive layout",
+      "question": "How should the new layout adapt across mobile and desktop?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Mobile-first and fully responsive",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Mobile-first and fully responsive",
+          "label": "Mobile-first and fully responsive"
+        },
+        {
+          "value": "Desktop-first, with a mobile layout",
+          "label": "Desktop-first, with a mobile layout"
+        },
+        {
+          "value": "Desktop only",
+          "label": "Desktop only"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Languages",
+      "question": "Which languages should be included in this UI refresh?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": null,
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep current languages",
+          "label": "Keep current languages"
+        },
+        {
+          "value": "English only",
+          "label": "English only"
+        },
+        {
+          "value": "Add languages (specify in Other)",
+          "label": "Add languages (specify in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "multi_select"
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "Frontend state",
+      "question": "Should the redesign change the existing client-side state approach?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": "Keep existing state patterns",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep existing state patterns",
+          "label": "Keep existing state patterns"
+        },
+        {
+          "value": "Recommend a minimal modern approach",
+          "label": "Recommend a minimal modern approach"
+        },
+        {
+          "value": "I have a specific preference",
+          "label": "I have a specific preference"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Routing",
+      "question": "Should the redesign keep the current page routing?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": "Keep current Wouter routes and URLs",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": true,
+      "prefilled_value": "Keep current Wouter routes and URLs",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep current Wouter routes and URLs",
+          "label": "Keep current Wouter routes and URLs"
+        },
+        {
+          "value": "Change routing (specify in Other)",
+          "label": "Change routing (specify in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Backend framework",
+      "question": "Should the backend stay on its current framework?",
+      "importance": "required",
+      "impact": 3,
+      "recommended": "Keep Express 4 (current)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Keep Express 4 (current)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep Express 4 (current)",
+          "label": "Keep Express 4 (current)"
+        },
+        {
+          "value": "Upgrade Express",
+          "label": "Upgrade Express"
+        },
+        {
+          "value": "Other backend framework",
+          "label": "Other backend framework"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API compatibility",
+      "question": "How should existing API behavior and client contracts be handled?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Preserve existing API contracts",
+      "default": "must preserve",
+      "prefilled": true,
+      "prefilled_value": "Preserve existing API contracts",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing API contracts",
+          "label": "Preserve existing API contracts"
+        },
+        {
+          "value": "Changes are acceptable (describe in Other)",
+          "label": "Changes are acceptable (describe in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Database strategy",
+      "question": "Should this UI rebuild leave the existing MySQL database and schema unchanged?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Keep the current MySQL database and schema; no data migration",
+      "default": "TBD / assess in research phase",
+      "prefilled": true,
+      "prefilled_value": "Keep the current MySQL database and schema; no data migration",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep the current MySQL database and schema; no data migration",
+          "label": "Keep the current MySQL database and schema; no data migration"
+        },
+        {
+          "value": "Change the schema (describe the migration in Other)",
+          "label": "Change the schema (describe the migration in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication",
+      "question": "Should existing authentication and OAuth behavior remain unchanged?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Preserve current authentication and OAuth",
+      "default": "preserve existing",
+      "prefilled": true,
+      "prefilled_value": "Preserve current authentication and OAuth",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve current authentication and OAuth",
+          "label": "Preserve current authentication and OAuth"
+        },
+        {
+          "value": "Include authentication changes (specify in Other)",
+          "label": "Include authentication changes (specify in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "sla.targets",
+      "title": "Performance targets",
+      "question": "Should the app retain current response-time and capacity targets?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Match current production baseline",
+      "default": "match current production baseline",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match current production baseline",
+          "label": "Match current production baseline"
+        },
+        {
+          "value": "Set new targets (specify in Other)",
+          "label": "Set new targets (specify in Other)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of done",
+      "question": "What outcome would make this rebuild successful?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Out-of-scope areas",
+      "question": "Are any pages, features or backend areas explicitly out of scope?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Test policy",
+      "question": "What should happen to existing tests during the redesign?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "All existing tests must pass",
+      "default": "must pass",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "All existing tests must pass",
+          "label": "All existing tests must pass"
+        },
+        {
+          "value": "Tests may be rewritten with equivalent coverage",
+          "label": "Tests may be rewritten with equivalent coverage"
+        },
+        {
+          "value": "Ignore the current suite and write new tests",
+          "label": "Ignore the current suite and write new tests"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Where to rebuild",
+      "question": "Where should the redesigned code go?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "In place in nexora-storefront",
+      "default": "new sibling directory: nexora-storefront-new",
+      "prefilled": true,
+      "prefilled_value": "In place in nexora-storefront",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "In place in nexora-storefront",
+          "label": "In place in nexora-storefront"
+        },
+        {
+          "value": "New sibling folder nexora-storefront-new",
+          "label": "New sibling folder nexora-storefront-new"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional constraints",
+      "question": "Add any other requirements, restrictions, integrations or design preferences not covered above.",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "None beyond the decisions listed in this specification.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text"
+    }
+  ]
+}
